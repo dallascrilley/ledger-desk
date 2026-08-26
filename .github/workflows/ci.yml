@@ -20,4 +20,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      # Next 16 generates the global route types (LayoutProps, PageProps) that
+      # app/ code is typed against, so tsc cannot run before typegen has.
+      - run: pnpm exec next typegen
       - run: pnpm exec tsc --noEmit
