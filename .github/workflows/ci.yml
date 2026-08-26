@@ -9,12 +9,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # No version pin here on purpose. pnpm/action-setup errors with "Multiple
+      # versions of pnpm specified" when this key and package.json's packageManager
+      # disagree, so pinning in both places makes a pnpm bump a two-file change that
+      # fails CI if you miss one. packageManager is the single source.
       - uses: pnpm/action-setup@v4
-        with:
-          version: 11.20.0
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
